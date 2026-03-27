@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply scroll-smooth;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-poppins text-gray-900;
+}
+
+.page-enter {
+  animation: fade-in-up 0.6s ease-out;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.scroll-reveal.active {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.jalebi-swirl {
+  position: relative;
+}
+
+.jalebi-swirl::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 122, 0, 0.1) 50%, transparent 70%);
+  border-radius: 50%;
+  animation: jalebi-spin 8s linear infinite;
+  pointer-events: none;
+}
