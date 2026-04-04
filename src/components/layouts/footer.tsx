@@ -11,7 +11,6 @@ export default function Footer() {
     { label: 'Mission', path: '/mission' },
     { label: 'Case Studies', path: '/case-studies' },
     { label: 'Creative Zone', path: '/creative-zone' },
-    { label: 'Packages', path: '/packages' },
     { label: 'Contact', path: '/contact' },
   ];
 
@@ -59,22 +58,30 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4 text-orange-400">Contact</h4>
             <div className="space-y-3 text-gray-400 text-sm">
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-orange-500" />
-                <a
-                  href="tel:9646180495"
-                  className="hover:text-orange-400 transition-colors duration-300"
-                >
-                  96461-80495
-                </a>
+              <div className="flex items-start gap-2">
+                <Phone className="w-4 h-4 text-orange-500 flex-shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1">
+                  <a
+                    href="tel:+919857344095"
+                    className="hover:text-orange-400 transition-colors duration-300"
+                  >
+                    98573-44095
+                  </a>
+                  <a
+                    href="tel:+917018873538"
+                    className="hover:text-orange-400 transition-colors duration-300"
+                  >
+                    70188-73538
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-orange-500" />
                 <a
-                  href="mailto:test@gmail.com"
+                  href="mailto:thejalebimedia@gmail.com"
                   className="hover:text-orange-400 transition-colors duration-300"
                 >
-                  test@gmail.com
+                  thejalebimedia@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2">

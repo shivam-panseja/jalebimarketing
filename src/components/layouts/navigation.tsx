@@ -26,7 +26,6 @@ export default function Navigation() {
     { label: 'Mission', path: '/mission' },
     { label: 'Case Studies', path: '/case-studies' },
     { label: 'Creative Zone', path: '/creative-zone' },
-    { label: 'Packages', path: '/packages' },
     { label: 'Contact', path: '/contact' },
   ];
 

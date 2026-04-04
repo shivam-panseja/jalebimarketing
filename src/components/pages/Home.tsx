@@ -89,11 +89,6 @@ export default function Home() {
                       Start Your Journey <ArrowRight className="w-5 h-5 ml-2 inline" />
                     </Button>
                   </Link>
-                  <Link to="/packages">
-                    <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                      View Our Packages
-                    </Button>
-                  </Link>
                 </div>
               </div>
 
@@ -269,11 +264,6 @@ export default function Home() {
               <Link to="/contact">
                 <button className="px-8 py-4 bg-white text-orange-600 rounded-full font-bold text-lg hover:bg-orange-50 transition-all duration-300 hover:scale-105 w-full sm:w-auto">
                   Get Started Now
-                </button>
-              </Link>
-              <Link to="/packages">
-                <button className="px-8 py-4 border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:bg-opacity-10 transition-all duration-300 w-full sm:w-auto">
-                  View Packages
                 </button>
               </Link>
             </div>

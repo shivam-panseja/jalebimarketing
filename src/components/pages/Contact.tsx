@@ -105,12 +105,20 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-900 mb-1">Phone</h3>
-                      <a
-                        href="tel:9646180495"
-                        className="text-orange-600 hover:text-orange-700 transition-colors font-semibold"
-                      >
-                        96461-80495
-                      </a>
+                      <div className="flex flex-col gap-2">
+                        <a
+                          href="tel:+919857344095"
+                          className="text-orange-600 hover:text-orange-700 transition-colors font-semibold"
+                        >
+                          98573-44095
+                        </a>
+                        <a
+                          href="tel:+917018873538"
+                          className="text-orange-600 hover:text-orange-700 transition-colors font-semibold"
+                        >
+                          70188-73538
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -121,10 +129,10 @@ export default function Contact() {
                     <div>
                       <h3 className="font-bold text-gray-900 mb-1">Email</h3>
                       <a
-                        href="mailto:test@gmail.com"
+                        href="mailto:thejalebimedia@gmail.com"
                         className="text-orange-600 hover:text-orange-700 transition-colors font-semibold"
                       >
-                        test@gmail.com
+                        thejalebimedia@gmail.com
                       </a>
                     </div>
                   </div>

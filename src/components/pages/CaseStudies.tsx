@@ -1,4 +1,5 @@
-import { BarChart3, TrendingUp, Target } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BarChart3, TrendingUp, Target, FileDown, ExternalLink } from 'lucide-react';
 import Layout from '../layouts/layout';
 import SectionHeading from '../ui/SectionHeading';
 import Card from '../ui/Card';
@@ -68,6 +69,41 @@ export default function CaseStudies() {
     },
   ];
 
+  const portfolioPdfs: {
+    title: string;
+    description: string;
+    src: string;
+    downloadFileName: string;
+    showEmbed: boolean;
+    largeFileHint?: string;
+  }[] = [
+    {
+      title: 'Marketing Jalebi portfolio',
+      description: 'Case studies, campaigns, and results in one document.',
+      src: '/portfolio.pdf',
+      downloadFileName: 'Marketing-Jalebi-Portfolio.pdf',
+      showEmbed: true,
+    },
+    {
+      title: 'Diksha portfolio',
+      description: 'Additional portfolio work and creative samples.',
+      src: '/diksha-portfolio.pdf',
+      downloadFileName: 'Diksha-Portfolio.pdf',
+      showEmbed: false,
+      largeFileHint:
+        'This file is large. Open in a new tab or download it for the smoothest experience — inline preview is disabled to keep the page fast.',
+    },
+    {
+      title: 'Graphics portfolio',
+      description: 'Graphic design work, visuals, and creative assets.',
+      src: '/graphics.pdf',
+      downloadFileName: 'Marketing-Jalebi-Graphics.pdf',
+      showEmbed: false,
+      largeFileHint:
+        'This file is large. Open in a new tab or download it for the smoothest experience — inline preview is disabled to keep the page fast.',
+    },
+  ];
+
   return (
     <Layout>
       <div className="pt-20">
@@ -83,6 +119,77 @@ export default function CaseStudies() {
                 title="Case Studies"
                 subtitle="Real results from real clients. See how we've transformed businesses."
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Portfolio PDFs */}
+        <section className="py-20 bg-gray-50 border-y border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="scroll-reveal mb-12 text-center">
+              <SectionHeading
+                title="Portfolio"
+                subtitle="Browse our portfolio PDFs — case studies, campaigns, and creative work."
+              />
+            </div>
+            <div className="space-y-16">
+              {portfolioPdfs.map((pdf, index) => (
+                <div
+                  key={pdf.src}
+                  className="scroll-reveal"
+                  style={{ animationDelay: `${index * 0.08}s` }}
+                >
+                  <div className="text-center mb-6">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{pdf.title}</h3>
+                    <p className="text-gray-600 max-w-2xl mx-auto">{pdf.description}</p>
+                    {pdf.largeFileHint && (
+                      <p className="text-sm text-orange-700 bg-orange-50 border border-orange-100 rounded-xl px-4 py-3 max-w-2xl mx-auto mt-4">
+                        {pdf.largeFileHint}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                    <a
+                      href={pdf.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex"
+                    >
+                      <Button size="lg" className="w-full sm:w-auto">
+                        <ExternalLink className="w-5 h-5 mr-2 inline" />
+                        Open in new tab
+                      </Button>
+                    </a>
+                    <a href={pdf.src} download={pdf.downloadFileName} className="inline-flex">
+                      <Button variant="outline" size="lg" className="w-full sm:w-auto">
+                        <FileDown className="w-5 h-5 mr-2 inline" />
+                        Download PDF
+                      </Button>
+                    </a>
+                  </div>
+                  {pdf.showEmbed ? (
+                    <div className="rounded-2xl overflow-hidden border-2 border-gray-200 shadow-soft-lg bg-white">
+                      <iframe
+                        title={`${pdf.title} PDF preview`}
+                        src={pdf.src}
+                        className="w-full min-h-[70vh] md:min-h-[80vh]"
+                      />
+                      <p className="text-center text-sm text-gray-500 py-3 px-4 bg-gray-50 border-t border-gray-100">
+                        PDF not showing? Use &quot;Open in new tab&quot; above — some browsers block inline
+                        previews.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border-2 border-dashed border-gray-300 bg-white p-10 text-center text-gray-600">
+                      <p className="font-medium text-gray-800 mb-1">Preview not embedded</p>
+                      <p className="text-sm">
+                        Use <span className="font-semibold text-orange-600">Open in new tab</span> or{' '}
+                        <span className="font-semibold text-orange-600">Download PDF</span> to view this file.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -137,16 +244,11 @@ export default function CaseStudies() {
                 Let's talk about how we can help your business achieve similar results.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact">
+                <Link to="/contact">
                   <Button size="lg" className="w-full sm:w-auto">
                     Schedule a Consultation
                   </Button>
-                </a>
-                <a href="/packages">
-                  <button className="px-8 py-4 border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:bg-opacity-10 transition-all duration-300 w-full sm:w-auto">
-                    View Our Packages
-                  </button>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
